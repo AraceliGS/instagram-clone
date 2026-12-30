@@ -1,9 +1,11 @@
 html, body {
     margin: 0;
     padding: 0;
-    font-family: "Roboto", sans-serif;
+    font-family: "Source Sans 3", sans-serif;
     box-sizing: border-box;
 }
+
+/* Header layout */
 
 header {
     display: flex;
@@ -13,32 +15,85 @@ header {
     padding-bottom: 15px;
 }
 
-header, .user-info-section {
+header, .user-info-section, .reactions-section {
     padding-left: 25px;
     padding-right: 25px;
 }
 
 .logo {
-    width: 230px;
+    width: 210px; /*230px*/
+}
+
+.user-info-section {
+    display: flex;
+    align-items: center;
+    margin: 5px 0;
 }
 
 .user-profile-img {
     border-radius: 50%;
-    width: 60px;
+    width: 55px;
+    margin-right: 6px;
+}
+
+/* Post layout */
+
+article {
+    margin: 0 auto 10px;
+    min-width: 375px;
+    width: 600px;
 }
 
 .user-info-container {
     display: inline-block;
-
+    margin-left: 6px;
 }
 
 .user-info-container h1 {
-    margin-bottom: 5px;
+    margin-bottom: 2px;
     font-size: 1.25rem;
 }
 
 .user-info-container h2 {
-    margin-top: 5px;
+    margin-top: 2px;
     font-size: 1rem;
     font-weight: 400;
+}
+
+.post-img {
+    width: 100%;
+}
+
+.image-section {
+    margin-bottom: 10px;
+}
+
+.reactions-section {
+    padding-top: 15px;
+    padding-bottom: 20px;
+}
+
+.reaction-icon {
+    width: 40px;
+    margin-right: 20px;
+}
+
+.reaction-icon:hover, .reaction-icon:focus {
+    cursor: pointer;
+    opacity: 0.5;
+}
+
+.counter {
+    margin: 12px 0;
+    font-size: 1.25rem;
+}
+
+.counter, .username {
+    font-weight: bold;
+}
+
+.comment-section h3, .comment-section p {
+    display: inline-block;
+    font-size: 1.25rem;
+    margin: 0 auto;
 }
