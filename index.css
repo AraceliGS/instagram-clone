@@ -92,8 +92,18 @@ article {
     font-weight: bold;
 }
 
+.comment-section {
+    display: flex;
+    align-items: flex-start;
+}
+
 .comment-section h3, .comment-section p {
-    display: inline-block;
+    /* display: inline-block; */
     font-size: 1.25rem;
-    margin: 0 auto;
+    margin: 0;
+}
+
+.comment-section p {
+    word-break: break-word;
+    margin-left: 3px;
 }

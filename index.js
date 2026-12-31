@@ -1,4 +1,5 @@
-const posts = [
+/* Changed from const variable to let*/
+let posts = [
     {
         name: "Vincent van Gogh",
         username: "vincey1853",
@@ -28,9 +29,14 @@ const posts = [
     }
 ]
 
-const main = document.getElementById("main-body");
-let postContent = "";
+const main = document.getElementById("main-body")
+const postsFromLocalStorage = JSON.parse(localStorage.getItem("posts"))
+let postContent = ""
 
+if(postsFromLocalStorage)
+    posts = postsFromLocalStorage
+
+/* Load Posts in page*/
 function loadPosts() {
     for(let i = 0; i < posts.length; i++) {
     postContent += `<article>
@@ -42,15 +48,15 @@ function loadPosts() {
                     </div>
                 </section>
                 <section class="image-section">
-                    <img src="${posts[i].post}" class="post-img" alt="Post image which is showing a painting of ${posts[i].name}">
+                    <img src="${posts[i].post}" id="img-post-${posts[i].username}" class="post-img" alt="Post image which is showing a painting of ${posts[i].name}">
                 </section>
                 <section class="reactions-section">
                     <div>
-                        <img src="images/icon-heart.png" class="reaction-icon" alt="Like button">
+                        <img src="images/icon-heart.png" id="like-btn-${posts[i].username}" class="reaction-icon like-btn" alt="Like button">
                         <img src="images/icon-comment.png" class="reaction-icon" alt="Comment button">
                         <img src="images/icon-dm.png" class="reaction-icon" alt="DM button">
                     </div>
-                    <p class="counter"><span>${posts[i].likes}</span> likes</p>
+                    <p class="counter"><span id="counter-${posts[i].username}">${posts[i].likes}</span> likes</p>
                     <article class="comment-section">
                         <h3 class="username">${posts[i].username}</h3>
                         <p>${posts[i].comment}</p>
@@ -63,19 +69,39 @@ function loadPosts() {
 
 }
 
-loadPosts();
-const images = document.getElementsByClassName("post-img");
-console.log(images);
+loadPosts()
 
-/* images.addEventListener("dblclick", function(event) {
-    console.log(images);
-}); */
+/*Update Info on LocalStorage*/
+function updatePostInfo(username, likes) {
+    console.log(username,likes);
+    for(let i = 0; i < posts.length; i++) {
+        if(username === posts[i].username)
+            posts[i].likes = likes
+    }
 
-function findPost () {
-    let allPosts = document.getElementsByClassName("counter");
-    console.log(allPosts);
+    localStorage.setItem("posts", JSON.stringify(posts));
 }
 
+/* Update number of likes for post - double click event*/
+const images = document.querySelectorAll(".post-img")
+const allPosts = document.querySelectorAll(".like-btn")
 
-findPost();
+function updateNumOfLikes(arr) {
+    for (let i = 0; i < arr.length; i++) {
+        arr[i].addEventListener("dblclick", function(event) {
+            let likeBtnId = event.target.id
+            let usernamePost = likeBtnId.slice(9)
+            let counterId = "counter-" + usernamePost
+            const usernameCounter = document.getElementById(counterId)
+            let postCount = Number(usernameCounter.textContent)
+            postCount+=1
+            usernameCounter.textContent = postCount
+            updatePostInfo(usernamePost, postCount);
+        }); 
+    }   
+    
+}
+
+updateNumOfLikes(allPosts);
+updateNumOfLikes(images);
 
